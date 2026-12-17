@@ -5,7 +5,7 @@ description: End-to-end editing workflow and ffmpeg scripts for talking-head and
 
 # Talking-Head Video Edit
 
-Downstream companion to `narration-recorder` (record → edit). Covers both dual-system recordings (camera video + separate mic recorded in OBS) and pre-joined takes exported from `narration-recorder`.
+Covers both dual-system recordings (camera video + separate mic recorded in OBS) and pre-joined takes.
 
 `R` below is this skill's folder (resolve it from where you read this file). Exact ffmpeg filter chains, composite variables, and encode flags live in [references/ffmpeg_recipes.md](references/ffmpeg_recipes.md).
 
@@ -17,7 +17,7 @@ Follow these steps in order, skipping only what the output type doesn't need (fo
 
 - **Action camera (DJI Osmo Action 4):** shoots 3840×2160 HEVC 10-bit at 29.97 fps (`30000/1001`) under `/Volumes/Untitled/DCIM/DJI_001/DJI_<timestamp>_<NNNN>_D.MP4`. Copy source clips onto local disk before touching them — SD cards can eject mid-encode and waste a long render. (USB webcam mode is capped at 1080p30; record to the card for 4K 10-bit.)
 - **Separate mic (OBS):** usually saved at `~/Movies/YYYY-MM-DD HH-MM-SS.mov`. Prefer the OBS mic track over the camera mic unless the user explicitly asks for camera audio.
-- **`narration-recorder` exports:** start from the concatenated `chosen-takes.txt` file and use `blocks.csv` fluff marks (`fluff@12.3s`) as candidate restart points in step 5.
+- **Pre-joined takes with edit markers:** start from the concatenated `chosen-takes.txt` file and use `blocks.csv` fluff marks (`fluff@12.3s`) as candidate restart points in step 5.
 
 ### 2. Sync camera video to separate mic audio
 
