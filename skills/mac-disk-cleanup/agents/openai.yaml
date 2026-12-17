@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac Disk Cleanup"
+  short_description: "Find large files and verify disk space reclaimed"
+  default_prompt: "Use $mac-disk-cleanup to find the largest items on my Mac and ask me about deletions needed to reach my storage goal."
