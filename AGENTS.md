@@ -5,7 +5,7 @@ Basic rules for anyone (human or agent) adding or changing skills in this repo.
 ## Layout
 
 - Every skill lives in its own subfolder under the top-level `skills/` folder: `skills/<skill-name>/SKILL.md`, plus optional `scripts/`, `references/`, `assets/`.
-- Use `0stack-<skill-name>` for skills we own. The folder name must match the `name` in the SKILL.md frontmatter.
+- Use `0stack-<skill-name>` for skills we own. Use the same lowercase, hyphenated name for the folder, `SKILL.md` frontmatter and Codex `display_name`.
 - Every skill folder must have an `owner.md` (see Ownership below) and a `LICENSE` (see Licensing below). Missing either, no merge.
 - Never put a skill folder at the repo top level; it always goes in `skills/`.
 - Don't commit test output (`*-workspace/`), caches, or secrets.
