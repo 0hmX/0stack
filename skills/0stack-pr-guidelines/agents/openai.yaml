@@ -1,4 +1,4 @@
 interface:
-  display_name: "0stack · PR Guidelines"
+  display_name: "0stack-pr-guidelines"
   short_description: "Small, proven, easy-to-review pull requests"
   default_prompt: "Use $0stack-pr-guidelines to prepare this change for review."

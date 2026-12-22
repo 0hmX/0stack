@@ -1,4 +1,4 @@
 interface:
-  display_name: "0stack · Talking Head Video Edit"
+  display_name: "0stack-talking-head-video-edit"
   short_description: "Cut retakes, sync audio, and frame talking-head videos"
   default_prompt: "Use $0stack-talking-head-video-edit to edit my talking-head footage and sync the audio."
