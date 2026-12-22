@@ -5,7 +5,7 @@ Basic rules for anyone (human or agent) adding or changing skills in this repo.
 ## Layout
 
 - Every skill lives in its own subfolder under the top-level `skills/` folder: `skills/<skill-name>/SKILL.md`, plus optional `scripts/`, `references/`, `assets/`.
-- Folder name = the `name` in the SKILL.md frontmatter.
+- Use `0stack-<skill-name>` for skills we own. The folder name must match the `name` in the SKILL.md frontmatter.
 - Every skill folder must have an `owner.md` (see Ownership below) and a `LICENSE` (see Licensing below). Missing either, no merge.
 - Never put a skill folder at the repo top level; it always goes in `skills/`.
 - Don't commit test output (`*-workspace/`), caches, or secrets.
@@ -15,15 +15,15 @@ Basic rules for anyone (human or agent) adding or changing skills in this repo.
 Clone once, then symlink each skill into `~/.claude/skills/` so edits here are live:
 
 ```sh
-gh repo clone 0hmX/skill ~/0hmx/skill
-ln -sfn ~/0hmx/skill/skills/<skill-name> ~/.claude/skills/<skill-name>
+gh repo clone 0hmX/0stack ~/0hmx/skill
+ln -sfn ~/0hmx/skill/skills/0stack-pr-guidelines ~/.claude/skills/0stack-pr-guidelines
 ```
 
 Never write a skill directly into `~/.claude/skills/`; it should only contain symlinks to this repo.
 
 ## New or edited skills
 
-- Create and edit skills here, in their `skills/<skill-name>/` folder (use `/skill-creator`, which follows these rules).
+- Create and edit skills here, in their `skills/<skill-name>/` folder (use `/0stack-skill-creator`, which follows these rules).
 - A new skill of ours gets `owner.md` set to `@0hmX` (template below).
 - To change a skill that exists elsewhere (synced, plugin, another repo), copy it into `skills/<skill-name>/` first, then symlink it.
 - Commit with `<skill-name>: <what changed>` and push.

@@ -1,5 +1,5 @@
 ---
-name: mac-disk-cleanup
+name: 0stack-mac-disk-cleanup
 description: Find what is using disk space on a Mac, propose specific deletions, and reclaim a measured number of GB. Use for storage audits, large cleanup requests, old chats and workspaces, videos, or developer caches.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: pr-guidelines
+name: 0stack-pr-guidelines
 description: How to structure, size, prove and describe pull requests, including stacked reproduction-then-fix PRs and what tscircuit reviewers expect. Use before starting a bug fix that will become a PR, and before opening, updating, splitting, or marking ready any PR, in any repository. Also use when asked to reproduce a bug, "make a PR", "clean up my PR", or check a PR before review, even if guidelines aren't mentioned.
 ---
 

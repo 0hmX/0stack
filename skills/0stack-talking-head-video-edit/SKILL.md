@@ -1,5 +1,5 @@
 ---
-name: talking-head-video-edit
+name: 0stack-talking-head-video-edit
 description: End-to-end editing workflow and ffmpeg scripts for talking-head and YouTube videos, including DJI Osmo or action-cam + OBS dual-system recordings, green-screen compositing, face-only script cuts, retake and false-start removal, syncing camera video to separate mic audio, crop/framing or zoom/upscale checks, take comparisons, and fixing echo, noise, or loudness on voice tracks. Use this skill whenever the user wants to edit a talking-head video, sync an external camera clip with an OBS or separate microphone recording, key out a green screen, tighten pauses or drop bad takes from a script recording, check whether a crop zoomed or upscaled the image, compare multiple recorded takes, or clean up and level voice audio without boosting room reverb — even if they never mention a skill.
 ---
 
