@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Guidelines"
+  short_description: "Small, proven, easy-to-review pull requests"
+  default_prompt: "Use $pr-guidelines to prepare this change for review."
