@@ -2,6 +2,27 @@
 
 These come from repeated review comments. The [tscircuit handbook](https://github.com/tscircuit/handbook) is the source of truth for code style; read `guides/code.md` when writing code.
 
+## Run the deterministic checks
+
+For TypeScript repositories, run the [official checker](https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks) from the repository root. It needs Bun, and `--pr` needs an authenticated `gh`.
+
+```sh
+# Before opening the PR: local changes, including uncommitted files
+bunx github:tscircuit/tscircuit-pullrequest-deterministic-checks
+
+# After opening it: local changes plus the PR title, body and comments
+bunx github:tscircuit/tscircuit-pullrequest-deterministic-checks --pr tscircuit/<repo>#<number> --local
+```
+
+For a stacked fix PR, add `--base <reproduction-branch>` to the first command so it checks only the fix.
+
+- **Errors** (exit code 1): fix the ones your change caused. Fix the cause; don't reword code to dodge the check.
+- **Errors about code that was already there**, such as an old file with several functions: don't refactor it in this PR. Tell the user and leave it for a separate one.
+- **Warnings:** fix them or be ready to justify them.
+- **`pre-existing:`** findings: mention them, but don't fix them here.
+
+If the checker can't run, say so instead of reporting that it passed. Passing doesn't replace the judgment calls below.
+
 ## Reproductions
 
 - Write them as real TSX source, not hand-written Circuit JSON, unless the user asks otherwise. TSX exercises the same path users hit.

@@ -33,4 +33,4 @@ Before marking it ready, read the whole diff as a reviewer would, run the reposi
 
 ## tscircuit repositories
 
-Read [references/tscircuit.md](references/tscircuit.md) before writing code for a `tscircuit/*` repository. It covers the conventions reviewers there ask for most often.
+Read [references/tscircuit.md](references/tscircuit.md) before writing code for a `tscircuit/*` repository. It covers the conventions reviewers there ask for most often. If the repository uses TypeScript, also run the deterministic checks described there before opening, pushing to, or marking ready a PR.
