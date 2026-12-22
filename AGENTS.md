@@ -23,7 +23,7 @@ Never write a skill directly into `~/.claude/skills/`; it should only contain sy
 
 ## New or edited skills
 
-- Create and edit skills here, in their `skills/<skill-name>/` folder (use `/0stack-skill-creator`, which follows these rules).
+- Create and edit skills here, in their `skills/<skill-name>/` folder.
 - A new skill of ours gets `owner.md` set to `@0hmX` (template below).
 - To change a skill that exists elsewhere (synced, plugin, another repo), copy it into `skills/<skill-name>/` first, then symlink it.
 - Commit with `<skill-name>: <what changed>` and push.
