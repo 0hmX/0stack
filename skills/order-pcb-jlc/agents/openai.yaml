@@ -1,4 +1,0 @@
-interface:
-  display_name: "Order PCB from JLCPCB"
-  short_description: "Check parts and lead-free options before ordering"
-  default_prompt: "Use $order-pcb-jlc to check whether this board is ready to order from JLCPCB."

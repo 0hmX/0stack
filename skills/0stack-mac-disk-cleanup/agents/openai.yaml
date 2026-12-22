@@ -1,0 +1,4 @@
+interface:
+  display_name: "0stack · Mac Disk Cleanup"
+  short_description: "Find large files and verify disk space reclaimed"
+  default_prompt: "Use $0stack-mac-disk-cleanup to find the largest items on my Mac and ask me about deletions needed to reach my storage goal."

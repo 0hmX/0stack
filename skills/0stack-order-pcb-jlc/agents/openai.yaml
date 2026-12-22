@@ -1,0 +1,4 @@
+interface:
+  display_name: "0stack · Order PCB from JLCPCB"
+  short_description: "Check parts and lead-free options before ordering"
+  default_prompt: "Use $0stack-order-pcb-jlc to check whether this board is ready to order from JLCPCB."

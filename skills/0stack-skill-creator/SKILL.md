@@ -1,11 +1,11 @@
 ---
-name: skill-creator
-description: Create new skills (always inside the 0hmX/skill repo at ~/0hmx/skill, symlinked into ~/.claude/skills), modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
+name: 0stack-skill-creator
+description: Create new skills (always inside the 0hmX/0stack repo at ~/0hmx/skill, symlinked into ~/.claude/skills), modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.
 ---
 
 # Skill Creator
 
-> Modified by @0hmX from Anthropic's `skill-creator` (Apache-2.0): adds the "Where skills live" rules for the 0hmX/skill repo. See `LICENSE`.
+> Modified by @0hmX from Anthropic's `skill-creator` (Apache-2.0): adds the "Where skills live" rules for the 0hmX/0stack repo. See `LICENSE`.
 
 A skill for creating new skills and iteratively improving them.
 
@@ -33,14 +33,14 @@ Cool? Cool.
 
 ## Where skills live (0hmX rule — always follow)
 
-Every skill this user makes or edits lives in the GitHub repo **0hmX/skill**, cloned at `~/0hmx/skill`. Read and follow `~/0hmx/skill/AGENTS.md` before writing anything. Never write a skill straight into `~/.claude/skills/`, a project's `.claude/skills/`, or `/tmp` as its final home.
+Every skill this user makes or edits lives in the GitHub repo **0hmX/0stack**, cloned at `~/0hmx/skill`. Read and follow `~/0hmx/skill/AGENTS.md` before writing anything. Never write a skill straight into `~/.claude/skills/`, a project's `.claude/skills/`, or `/tmp` as its final home.
 
-1. **Clone if missing**: if `~/0hmx/skill` doesn't exist, run `gh repo clone 0hmX/skill ~/0hmx/skill`. Otherwise `git -C ~/0hmx/skill pull --ff-only` first.
-2. **Create the skill at** `~/0hmx/skill/skills/<skill-name>/SKILL.md` (plus its `scripts/`, `references/`, `assets/`). One folder per skill under `skills/`; folder name = `name` frontmatter. Always add `owner.md` containing `# Owner` and `@0hmX`, and a `LICENSE` (copy the repo's top-level MIT `LICENSE` without its "Exception" paragraph) (see AGENTS.md).
-3. **Link it locally**: `ln -sfn ~/0hmx/skill/skills/<skill-name> ~/.claude/skills/<skill-name>`, so edits in the repo are live immediately.
-4. **Improving an existing skill**: edit it in `~/0hmx/skill/skills/<skill-name>/` (the `~/.claude/skills` symlink points there). If the skill only exists somewhere else (synced/plugin/project), copy it into the repo first, then link it.
-5. **Keep test artifacts out of the repo**: put `<skill-name>-workspace/` in the session scratchpad (or `/tmp`), not inside `~/0hmx/skill`.
-6. **Commit and push** when the user is happy with a version (ask before pushing): `git -C ~/0hmx/skill add <skill-name> && git commit -m "<skill-name>: <change>" && git push`.
+1. **Clone if missing**: if `~/0hmx/skill` doesn't exist, run `gh repo clone 0hmX/0stack ~/0hmx/skill`. Otherwise `git -C ~/0hmx/skill pull --ff-only` first.
+2. **Create the skill at** `~/0hmx/skill/skills/0stack-<skill-name>/SKILL.md` (plus its `scripts/`, `references/`, `assets/`). One folder per skill under `skills/`; folder name = `name` frontmatter. Always add `owner.md` containing `# Owner` and `@0hmX`, and a `LICENSE` (copy the repo's top-level MIT `LICENSE` without its "Exception" paragraph) (see AGENTS.md).
+3. **Link it locally**: `ln -sfn ~/0hmx/skill/skills/0stack-<skill-name> ~/.claude/skills/0stack-<skill-name>`, so edits in the repo are live immediately.
+4. **Improving an existing skill**: edit it in `~/0hmx/skill/skills/0stack-<skill-name>/` (the `~/.claude/skills` symlink points there). If the skill only exists somewhere else (synced/plugin/project), copy it into the repo first, then link it.
+5. **Keep test artifacts out of the repo**: put `0stack-<skill-name>-workspace/` in the session scratchpad (or `/tmp`), not inside `~/0hmx/skill`.
+6. **Commit and push** when the user is happy with a version (ask before pushing): `git -C ~/0hmx/skill add 0stack-<skill-name> && git commit -m "0stack-<skill-name>: <change>" && git push`.
 
 ## Communicating with the user
 
@@ -74,7 +74,7 @@ Check available MCPs - if useful for research (searching docs, finding similar s
 
 ### Write the SKILL.md
 
-Write it at `~/0hmx/skill/skills/<skill-name>/SKILL.md` and symlink it into `~/.claude/skills/` (see "Where skills live"). Based on the user interview, fill in these components:
+Write it at `~/0hmx/skill/skills/0stack-<skill-name>/SKILL.md` and symlink it into `~/.claude/skills/` (see "Where skills live"). Based on the user interview, fill in these components:
 
 - **name**: Skill identifier
 - **description**: When to trigger, what it does. This is the primary triggering mechanism - include both what the skill does AND specific contexts for when to use it. All "when to use" info goes here, not in the body. Note: currently Claude has a tendency to "undertrigger" skills -- to not use them when they'd be useful. To combat this, please make the skill descriptions a little bit "pushy". So for instance, instead of "How to build a simple fast dashboard to display internal Anthropic data.", you might write "How to build a simple fast dashboard to display internal Anthropic data. Make sure to use this skill whenever the user mentions dashboards, data visualization, internal metrics, or wants to display any kind of company data, even if they don't explicitly ask for a 'dashboard.'"
@@ -176,10 +176,10 @@ Before you write the first one, read the "Test cases" section of `references/sch
 
 This section is one continuous sequence — don't stop partway through. Do NOT use `/skill-test` or any other testing skill.
 
-Put results in `<skill-name>-workspace/` in the session scratchpad (not inside the `~/0hmx/skill` repo). Within the workspace, organize results by iteration (`iteration-1/`, `iteration-2/`, etc.) and within that, each test case gets a directory with its case name. Keep the same directory names from one iteration to the next, because the viewer matches a run to its previous output and feedback by that path. Don't create all of this upfront — just create directories as you go.
+Put results in `0stack-<skill-name>-workspace/` in the session scratchpad (not inside the `~/0hmx/skill` repo). Within the workspace, organize results by iteration (`iteration-1/`, `iteration-2/`, etc.) and within that, each test case gets a directory with its case name. Keep the same directory names from one iteration to the next, because the viewer matches a run to its previous output and feedback by that path. Don't create all of this upfront — just create directories as you go.
 
 ```
-<skill-name>-workspace/
+0stack-<skill-name>-workspace/
 └── iteration-1/
     ├── flags-negative-quantity/  # one directory per test case
     │   ├── eval_metadata.json    # the viewer takes the prompt from here
@@ -258,7 +258,7 @@ Once all runs are done:
 
 1. **Grade each run** — spawn a grader subagent (or grade inline) that reads `agents/grader.md` and evaluates each assertion against the outputs. Save results to `grading.json` in each run directory. The grading.json expectations array must use the fields `text`, `passed`, and `evidence` (not `name`/`met`/`details` or other variants) — the viewer depends on these exact field names. For assertions that can be checked programmatically, write and run a script rather than eyeballing it — scripts are faster, more reliable, and can be reused across iterations.
 
-2. **Aggregate into benchmark** — run the aggregation script from the skill-creator directory:
+2. **Aggregate into benchmark** — run the aggregation script from the 0stack-skill-creator directory:
    ```bash
    python -m scripts.aggregate_benchmark <workspace>/iteration-N --skill-name <name>
    ```
@@ -400,7 +400,7 @@ Present the eval set to the user for review using the HTML template:
    - `__EVAL_DATA_PLACEHOLDER__` → the JSON array of eval items (no quotes around it — it's a JS variable assignment)
    - `__SKILL_NAME_PLACEHOLDER__` → the skill's name
    - `__SKILL_DESCRIPTION_PLACEHOLDER__` → the skill's current description
-3. Write to a temp file (e.g., `/tmp/eval_review_<skill-name>.html`) and open it: `open /tmp/eval_review_<skill-name>.html`
+3. Write to a temp file (e.g., `/tmp/eval_review_0stack-<skill-name>.html`) and open it: `open /tmp/eval_review_0stack-<skill-name>.html`
 4. The user can edit queries, toggle should-trigger, add/remove entries, then click "Export Eval Set"
 5. The file downloads to `~/Downloads/eval_set.json` — check the Downloads folder for the most recent version in case there are multiple (e.g., `eval_set (1).json`)
 

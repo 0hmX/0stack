@@ -1,5 +1,5 @@
 ---
-name: order-pcb-jlc
+name: 0stack-order-pcb-jlc
 description: Check and place JLCPCB PCB and assembly (PCBA) orders without missing parts, wrong C-numbers or leaded solder. Use whenever the user wants to order, reorder, quote, fabricate or assemble a board at JLCPCB/JLC/LCSC, export or upload Gerbers, BOM or pick-and-place/CPL files, choose a surface finish, check part stock, or asks "is this board ready to order?", even if they never mention assembly or lead-free.
 ---
 
