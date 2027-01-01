@@ -1,0 +1,4 @@
+interface:
+  display_name: "0stack-pcb-design-review"
+  short_description: "Review PCB proposals, power paths and production risks"
+  default_prompt: "Use $0stack-pcb-design-review to assess this PCB and prioritize concerns with evidence."
